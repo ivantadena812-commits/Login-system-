@@ -1,26 +1,42 @@
 
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
+using System;
+using System.Diagnostics;
 
-public class IndexModel : PageModel
+class LoginSystem
 {
-    [BindProperty]
-    public string Username { get; set; }
-
-    [BindProperty]
-    public string Password { get; set; }
-
-    public string Message { get; set; }
-
-    public void OnPost()
+    static void Main()
     {
-        if (Username == "admin" && Password == "12345")
+        string correctUsername = "admin";
+        string correctPassword = "12345";
+
+        Console.WriteLine("================================");
+        Console.WriteLine("       WELCOME TO LOGIN");
+        Console.WriteLine("================================");
+
+        Console.Write("Enter Username: ");
+        string username = Console.ReadLine() ?? "";
+
+        Console.Write("Enter Password: ");
+        string password = Console.ReadLine() ?? "";
+
+        if (username == correctUsername &&
+            password == correctPassword)
         {
-            Message = "Login Successful! Welcome, Admin!";
+            Console.WriteLine("\nLogin Successful!");
+            Console.WriteLine("Opening your website...");
+
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = "https://jayymell824-dev.github.io/ivantadena/",
+                UseShellExecute = true
+            });
         }
         else
         {
-            Message = "Invalid username or password!";
+            Console.WriteLine("\nInvalid Username or Password!");
         }
+
+        Console.WriteLine("\nPress any key to exit.");
+        Console.ReadKey();
     }
 }
